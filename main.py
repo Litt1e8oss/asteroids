@@ -3,6 +3,8 @@ from constants import *
 from logger import log_state
 from player import *
 from circleshape import *
+from asteroid import *
+from asteroidfield import AsteroidField
 def main():
     pygame.init()
     pygame.time.Clock()
@@ -13,7 +15,15 @@ def main():
     print(f"Screen height: {SCREEN_HEIGHT}")
     x = SCREEN_WIDTH / 2
     y = SCREEN_HEIGHT / 2
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
+    Player.containers = (updatable, drawable)
+    Asteroid.containers = (asteroids, updatable, drawable)
+    AsteroidField.containers = (updatable)
+    field = AsteroidField()
     p = Player(x, y)
+    
     
     while True:
         log_state()
@@ -21,7 +31,9 @@ def main():
             if event.type == pygame.QUIT:
                 return
         screen.fill("black")
-        Player.draw(p, screen)
+        updatable.update(dt)
+        for d in drawable:
+            d.draw(screen)
         dt = pygame.time.Clock().tick(60) / 1000
         pygame.display.flip()
     
