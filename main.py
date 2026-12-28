@@ -29,6 +29,7 @@ def main():
     Shot.containers = (shots, updatable, drawable)
     field = AsteroidField()
     p = Player(x, y)
+    asteroids_shot = 0
     
     
     while True:
@@ -42,11 +43,13 @@ def main():
             for s in shots:
                 if s.collides_with(a) == True:
                     log_event("asteroid_shot")
+                    asteroids_shot += 1
                     s.kill()
                     a.split()
             if p.collides_with(a) == True:
                 log_event("player_hit")
                 print("Game over!")
+                print(f"Asteroids shot: {asteroids_shot}")
                 sys.exit()
 
         for d in drawable:
